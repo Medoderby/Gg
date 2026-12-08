@@ -147,7 +147,7 @@
                         <h2 class="text-3xl md:text-4xl font-black tracking-wide text-white">
                             DERBY <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-400 via-amber-300 to-purple-500">MENU</span>
                         </h2>
-                        <p class="text-slate-300 text-xs md:text-sm mt-1">
+                        <p id="hero-customer-subtitle" class="text-slate-300 text-xs md:text-sm mt-1">
                             عروض لنفر ونفرين وثلاث تنفار وسهرة بالفيلم اللي تختاره — الأوردر بيوصل للعاملين وصاحب المحل والإدارة.
                         </p>
                     </div>
@@ -164,7 +164,7 @@
                         <i class="fa-solid fa-moon ml-1.5 text-indigo-400"></i> السهرة
                     </button>
                     <button id="tab-booking" onclick="switchTab('booking')" class="flex-1 md:flex-none px-4 py-3 rounded-xl font-bold text-xs md:text-sm transition-all text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-gamepad ml-1.5"></i> حجز الأجهزة
+                        <i class="fa-solid fa-gamepad ml-1.5"></i> الأجهزة
                     </button>
                 </div>
             </div>
@@ -197,7 +197,7 @@
                         <div id="hero-yellow-progress" class="h-full rounded-full yellow-progress-bar transition-all duration-700" style="width: 5%;"></div>
                     </div>
                     <div class="flex justify-between items-center text-[10px] text-slate-400">
-                        <span>5 مستويات ولاء بمكافآت حصرية</span>
+                        <span id="hero-bonus-rule-hint">قواعد البونص مفعّلة</span>
                         <button onclick="openLoyaltyModal()" class="text-yellow-400 hover:underline font-bold">عرض المستويات والمكافآت</button>
                     </div>
                 </div>
@@ -242,7 +242,7 @@
                     <h3 class="text-2xl font-black text-white flex items-center gap-2">
                         <i class="fa-solid fa-fire-flame-curved text-amber-400"></i> العروض المتنوعة والخاصة
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">عروض لنفر، لنفرين، لثلاث تنفار، أو أي عرض تضيفه الإدارة.</p>
+                    <p id="offers-bonus-rule-summary" class="text-xs text-slate-400 mt-1">عروض لنفر، لنفرين، لثلاث تنفار، أو أي عرض تضيفه الإدارة.</p>
                 </div>
                 <span id="offers-bonus-status-pill" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold">
                     <i class="fa-solid fa-crown ml-1"></i> وضع البونص مفعّل
@@ -284,7 +284,7 @@
             <div id="sahra-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         </section>
 
-        <!-- SECTION 4: BOOKING -->
+        <!-- SECTION 4: DEVICES (مفصول عن الإيرادات) -->
         <section id="section-booking" class="hidden space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div class="lg:col-span-2 space-y-6">
@@ -499,7 +499,7 @@
                     <div class="w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-400/40 flex items-center justify-center text-yellow-400 text-xl"><i class="fa-solid fa-trophy"></i></div>
                     <div>
                         <h4 class="text-lg font-black text-white">نادي ولاء ديربي (Derby VIP Club)</h4>
-                        <p class="text-xs text-slate-400">1 نقطة لكل 10 ج.م طلبات + 15 نقطة لكل حجز جهاز</p>
+                        <p id="loyalty-modal-rule-sub" class="text-xs text-slate-400">نقاط ومكافآت حسب تحديد السلطة العليا</p>
                     </div>
                 </div>
                 <button onclick="toggleModal('loyalty-modal', false)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -538,8 +538,8 @@
                 </div>
             </div>
 
-            <div class="space-y-2.5">
-                <h5 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-yellow-400"></i> المستويات الخمسة ومكافآت كل مستوى</h5>
+            <div id="loyalty-tiers-section" class="space-y-2.5">
+                <h5 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-yellow-400"></i> المستويات ومكافآت كل مستوى</h5>
                 <div id="loyalty-tiers-list" class="space-y-2.5"></div>
             </div>
         </div>
@@ -562,7 +562,7 @@
     <div id="staff-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="toggleModal('staff-modal', false)" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
         <div class="relative bg-[#0b0f1f] border border-slate-700/80 rounded-3xl p-6 max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-800 gap-2">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400"><i class="fa-solid fa-lock"></i></div>
                     <div>
@@ -570,7 +570,12 @@
                         <p id="staff-modal-subtitle" class="text-xs text-slate-400">أدخل مفتاح الدخول الخاص بك للمتابعة</p>
                     </div>
                 </div>
-                <button onclick="toggleModal('staff-modal', false)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="explicitSaveAllNow()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i> حفظ
+                    </button>
+                    <button onclick="toggleModal('staff-modal', false)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
             </div>
 
             <div id="staff-login-view" class="py-8 space-y-5">
@@ -586,27 +591,6 @@
             </div>
 
             <div id="owner-dashboard-view" class="hidden py-5 space-y-6">
-                <div class="glass-card rounded-2xl p-4 border border-emerald-500/40 bg-emerald-950/15 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h5 class="text-sm font-black text-emerald-300"><i class="fa-solid fa-user-clock ml-1"></i> استلام الوردية وحساب إيرادات كل مستلم</h5>
-                            <p id="shift-open-status-text" class="text-xs text-slate-300 mt-0.5"></p>
-                        </div>
-                        <button type="button" onclick="claimActiveShiftNow()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
-                            <i class="fa-solid fa-check-double ml-1"></i> أنا استلمت الوردية الآن
-                        </button>
-                    </div>
-                    <div id="shift-earnings-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
-                </div>
-
-                <div class="glass-card rounded-2xl p-4 border border-amber-400/40 bg-amber-950/15 space-y-2.5">
-                    <div class="flex justify-between items-center">
-                        <h5 class="text-sm font-black text-amber-300"><i class="fa-solid fa-receipt ml-1"></i> رسائل وفواتير قفل الأجهزة للكاشير</h5>
-                        <button type="button" onclick="clearCashierMessages()" class="text-[11px] text-rose-300 hover:underline font-bold">مسح الرسائل</button>
-                    </div>
-                    <div id="admin-cashier-messages-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs"></div>
-                </div>
-
                 <div class="flex flex-wrap gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
                     <button onclick="switchAdminSubTab('supreme-hub')" id="admin-tab-supreme" class="hidden py-2 px-3 rounded-xl text-xs font-black text-cyan-300 hover:text-white">
                         <i class="fa-solid fa-shield-halved ml-1"></i> <span class="supreme-role-label">السلطة العامة</span>
@@ -614,50 +598,112 @@
                     <button onclick="switchAdminSubTab('menu-mgmt')" id="admin-tab-menu" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950">Derby Menu</button>
                     <button onclick="switchAdminSubTab('sahra-mgmt')" id="admin-tab-sahra" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">السهرة</button>
                     <button onclick="switchAdminSubTab('offers-mgmt')" id="admin-tab-offers" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">العروض والبونص</button>
-                    <button onclick="switchAdminSubTab('devices-mgmt')" id="admin-tab-devices" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">الأجهزة والإيرادات</button>
+                    <button onclick="switchAdminSubTab('devices-mgmt')" id="admin-tab-devices" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">الأجهزة</button>
+                    <button onclick="switchAdminSubTab('revenue-mgmt')" id="admin-tab-revenue" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-amber-300 hover:text-white">الإيرادات</button>
                     <button onclick="switchAdminSubTab('loyalty-mgmt')" id="admin-tab-loyalty" class="hidden flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">النقاط والمستويات</button>
-                    <button onclick="switchAdminSubTab('staff-mgmt')" id="admin-tab-staff" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">الرتب والأوردرات</button>
+                    <button onclick="switchAdminSubTab('staff-mgmt')" id="admin-tab-staff" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white">الحسابات والأوردرات</button>
                 </div>
 
-                <!-- 0) تحكم الرتبة الخاصة -->
+                <!-- 0) تحكم السلطة العليا -->
                 <div id="admin-sub-supreme" class="hidden space-y-5">
                     <div class="glass-card rounded-2xl p-4 border border-cyan-400/50 bg-cyan-950/20 space-y-3">
                         <h5 class="text-sm font-black text-cyan-300 flex items-center gap-2"><i class="fa-solid fa-id-badge"></i> تسمية الرتبة وتغيير كلمات المرور</h5>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">اسم الرتبة (يمكنك كتابة: موميا أو أي اسم)</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">اسم الرتبة (السلطة العليا)</label>
                                 <div class="flex gap-2">
-                                    <input type="text" id="supreme-title-input" placeholder="مثال: موميا" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                                    <button type="button" onclick="saveSupremeRoleTitle()" class="px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-black">حفظ الاسم</button>
+                                    <input type="text" id="supreme-title-input" placeholder="مثال: موميا أو السلطة العليا" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                    <button type="button" onclick="saveSupremeRoleTitle()" class="px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-black">حفظ</button>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور <span class="supreme-role-label">السلطة العامة</span></label>
+                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور السلطة العليا</label>
                                 <div class="flex gap-2">
                                     <input type="password" id="new-supreme-pin-input" placeholder="كلمة مرور جديدة" autocomplete="off" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                                    <button type="button" onclick="changeSupremePassword()" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black">تغيير</button>
+                                    <button type="button" onclick="changeSupremePassword()" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black">حفظ</button>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور الإدارة / صاحب المحل</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور أصحاب المحل (2 حساب)</label>
                                 <div class="flex gap-2">
-                                    <input type="password" id="new-owner-pin-input" placeholder="كلمة مرور جديدة للإدارة" autocomplete="off" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                                    <button type="button" onclick="changeOwnerPassword()" class="px-4 py-2 rounded-xl bg-purple-500 text-white font-black">تغيير</button>
+                                    <select id="owner-pass-target-select" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white"></select>
+                                    <input type="password" id="new-owner-pin-input" placeholder="كلمة مرور جديدة" autocomplete="off" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                    <button type="button" onclick="changeOwnerPassword()" class="px-3 py-2 rounded-xl bg-purple-500 text-white font-black">حفظ</button>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور موظف</label>
+                                <label class="block text-[11px] text-slate-400 mb-1">تغيير كلمة مرور العاملين (كاشير / باريستا)</label>
                                 <div class="flex gap-2">
                                     <select id="pass-target-worker-select" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white"></select>
                                     <input type="password" id="new-worker-pin-input" placeholder="كلمة مرور جديدة" autocomplete="off" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                                    <button type="button" onclick="changeWorkerPassword()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">تغيير</button>
+                                    <button type="button" onclick="changeWorkerPassword()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">حفظ</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    <!-- تحكم السلطة العليا في الأشياء التي تظهر للعميل -->
+                    <div class="glass-card rounded-2xl p-4 border border-purple-400/50 bg-purple-950/20 space-y-3">
+                        <h5 class="text-sm font-black text-purple-300 flex items-center gap-2"><i class="fa-solid fa-eye"></i> تحكم السلطة العليا فيما يظهر للعميل</h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-offers" class="w-4 h-4 accent-cyan-400">
+                                <span>إظهار تبويب العروض للعميل</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-sahra" class="w-4 h-4 accent-cyan-400">
+                                <span>إظهار تبويب السهرة للعميل</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-devices" class="w-4 h-4 accent-cyan-400">
+                                <span>إظهار تبويب الأجهزة للعميل</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-loyalty-bar" class="w-4 h-4 accent-yellow-400">
+                                <span>إظهار شريط النقاط والمستويات للعميل</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-tiers-list" class="w-4 h-4 accent-yellow-400">
+                                <span>إظهار رتب ومستويات البونص للعميل</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="cust-vis-qr" class="w-4 h-4 accent-cyan-400">
+                                <span>إظهار زر QR للعميل</span>
+                            </label>
+                        </div>
+                        <button type="button" onclick="saveCustomerVisibilitySettings()" class="px-5 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-black text-xs">
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ إعدادات ظهور العميل
+                        </button>
+                    </div>
+
+                    <!-- تحديد قواعد وشرائح البونص بواسطة السلطة العليا -->
+                    <div class="glass-card rounded-2xl p-4 border border-yellow-400/50 bg-yellow-950/20 space-y-3">
+                        <h5 class="text-sm font-black text-yellow-300 flex items-center gap-2"><i class="fa-solid fa-gift"></i> تحديد قواعد البونص (تشتري بكام وتاخد بونص كام ومن كام لكام)</h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">كل شراء بقيمة (ج.م)</label>
+                                <input type="number" id="bonus-spend-step" min="1" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">نقاط البونص لكل خطوة</label>
+                                <input type="number" id="bonus-pts-per-step" min="1" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">نطاق البونص من (نقطة)</label>
+                                <input type="number" id="bonus-range-min" min="0" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">نطاق البونص إلى (نقطة)</label>
+                                <input type="number" id="bonus-range-max" min="1" step="1" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            </div>
+                        </div>
+                        <button type="button" onclick="saveBonusRulesSettings()" class="px-5 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs">
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ قواعد البونص
+                        </button>
+                    </div>
+
                     <div class="glass-card rounded-2xl p-4 border border-amber-400/50 bg-amber-950/20 space-y-3">
-                        <h5 class="text-sm font-black text-amber-300 flex items-center gap-2"><i class="fa-solid fa-tags"></i> خصومات مباشرة لأي حد وعلى أي حاجة</h5>
+                        <h5 class="text-sm font-black text-amber-300 flex items-center gap-2"><i class="fa-solid fa-tags"></i> خصومات مباشرة</h5>
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
                             <input type="text" id="disc-target" placeholder="لمن؟ (اسم / رقم / الكل)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
                             <select id="disc-scope" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
@@ -667,36 +713,36 @@
                                 <option value="sahra">السهرة</option>
                                 <option value="devices">الأجهزة والحجز</option>
                             </select>
-                            <input type="number" id="disc-value" step="0.01" placeholder="قيمة الخصم (مثال: 15)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <input type="number" id="disc-value" step="0.01" placeholder="قيمة الخصم" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
                             <select id="disc-type" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
                                 <option value="percent">نسبة مئوية (%)</option>
                                 <option value="amount">مبلغ ثابت (ج.م)</option>
                             </select>
                         </div>
                         <button type="button" onclick="addDirectDiscount()" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs">
-                            <i class="fa-solid fa-plus ml-1"></i> تفعيل الخصم المباشر
+                            <i class="fa-solid fa-plus ml-1"></i> حفظ وتفعيل الخصم
                         </button>
                         <div id="active-discounts-list" class="space-y-2 text-xs"></div>
                     </div>
 
                     <div class="glass-card rounded-2xl p-4 border border-cyan-400/50 bg-cyan-950/20 space-y-3">
                         <div class="flex justify-between items-center">
-                            <h5 id="cat-form-title" class="text-sm font-black text-cyan-300"><i class="fa-solid fa-layer-group"></i> إضافة وتعيين قسم جديد في Derby Menu</h5>
+                            <h5 id="cat-form-title" class="text-sm font-black text-cyan-300"><i class="fa-solid fa-layer-group"></i> إضافة وتعديل قسم في Derby Menu</h5>
                             <button type="button" id="cancel-edit-cat-btn" onclick="resetCategoryForm()" class="hidden text-xs text-rose-400 hover:underline">إلغاء التعديل</button>
                         </div>
                         <input type="hidden" id="edit-cat-id" value="">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <input type="text" id="cat-label-input" placeholder="اسم القسم (مثال: شيشة / وافل)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            <input type="text" id="cat-label-input" placeholder="اسم القسم" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                             <input type="text" id="cat-key-input" placeholder="كود القسم (اختياري)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-cyan-300">
                             <input type="text" id="cat-icon-input" placeholder="أيقونة (مثال: fa-star)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                         </div>
                         <button type="button" onclick="saveCategoryItem()" id="save-cat-btn" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs">
-                            <i class="fa-solid fa-plus ml-1"></i> إضافة / تعيين القسم
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ القسم
                         </button>
                     </div>
 
                     <div class="space-y-2">
-                        <h5 class="text-sm font-bold text-white">الأقسام المعيّنة حالياً (<span id="admin-cats-count">0</span> أقسام)</h5>
+                        <h5 class="text-sm font-bold text-white">الأقسام الحالية (<span id="admin-cats-count">0</span>)</h5>
                         <div id="admin-categories-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
                     </div>
 
@@ -714,14 +760,14 @@
                 <div id="admin-sub-menu" class="space-y-5">
                     <div id="supreme-menu-lock-card" class="hidden glass-card rounded-2xl p-4 border border-amber-500/30 flex flex-wrap justify-between items-center gap-3">
                         <div>
-                            <h5 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-cyan-400"></i> حالة المنيو (<span class="supreme-role-label">السلطة العامة</span>)</h5>
+                            <h5 class="text-sm font-bold text-white flex items-center gap-2"><i class="fa-solid fa-shield-halved text-cyan-400"></i> حالة المنيو (<span class="supreme-role-label">السلطة العليا</span>)</h5>
                             <p id="menu-status-desc" class="text-xs text-slate-400"></p>
                         </div>
                         <button onclick="toggleVenueOpenState()" id="toggle-menu-lock-btn" class="px-4 py-2 rounded-xl font-bold text-xs"></button>
                     </div>
                     <div id="owner-lock-notice" class="rounded-2xl p-3.5 bg-slate-900/90 border border-slate-700 text-xs text-slate-300 flex items-center gap-2">
                         <i class="fa-solid fa-lock text-amber-400"></i>
-                        <span>تغيير حالة المنيو وإضافة الأقسام متاح للإدارة العليا فقط.</span>
+                        <span>تغيير حالة المنيو وإضافة الأقسام متاح للسلطة العليا فقط.</span>
                     </div>
 
                     <div class="glass-card rounded-2xl p-4 border border-cyan-500/30 space-y-3">
@@ -731,7 +777,7 @@
                         </div>
                         <input type="hidden" id="edit-item-id" value="">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <input type="text" id="item-name-input" placeholder="اسم الصنف (مثال: قهوة تركي دبل)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                            <input type="text" id="item-name-input" placeholder="اسم الصنف" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                             <input type="number" id="item-price-input" placeholder="السعر (ج.م)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                             <select id="item-cat-input" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
                         </div>
@@ -744,7 +790,7 @@
                             </div>
                         </div>
                         <button type="button" onclick="saveMenuItem()" id="save-menu-item-btn" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
-                            <i class="fa-solid fa-check ml-1"></i> حفظ وتعيين الصنف
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الصنف
                         </button>
                     </div>
 
@@ -758,7 +804,7 @@
                 <div id="admin-sub-sahra" class="hidden space-y-5">
                     <div class="glass-card rounded-2xl p-4 border border-indigo-500/40 space-y-3">
                         <div class="flex justify-between items-center">
-                            <h5 id="sahra-form-title" class="text-sm font-bold text-indigo-300"><i class="fa-solid fa-moon"></i> تعريف / تعديل عرض سهرة جديد</h5>
+                            <h5 id="sahra-form-title" class="text-sm font-bold text-indigo-300"><i class="fa-solid fa-moon"></i> تعريف / تعديل عرض سهرة</h5>
                             <button type="button" id="cancel-edit-sahra-btn" onclick="resetSahraForm()" class="hidden text-xs text-rose-400 hover:underline">إلغاء التعديل</button>
                         </div>
                         <input type="hidden" id="edit-sahra-id" value="">
@@ -776,7 +822,7 @@
                             <input type="text" id="sahra-bonus-note-input" placeholder="ملاحظة البونص" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-yellow-200">
                         </div>
                         <button type="button" onclick="saveSahraPack()" id="save-sahra-btn" class="px-6 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs">
-                            <i class="fa-solid fa-check ml-1"></i> حفظ تعريف السهرة
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ السهرة
                         </button>
                     </div>
                     <div class="space-y-2">
@@ -789,7 +835,7 @@
                 <div id="admin-sub-offers" class="hidden space-y-5">
                     <div id="supreme-bonus-control-card" class="hidden glass-card rounded-2xl p-4 border border-yellow-400/50 bg-yellow-500/10 flex flex-wrap justify-between items-center gap-3">
                         <div>
-                            <h5 class="text-sm font-black text-yellow-300"><i class="fa-solid fa-key text-yellow-400"></i> تحكم <span class="supreme-role-label">السلطة العامة</span> في البونص</h5>
+                            <h5 class="text-sm font-black text-yellow-300"><i class="fa-solid fa-key text-yellow-400"></i> تحكم <span class="supreme-role-label">السلطة العليا</span> في البونص</h5>
                             <p id="supreme-bonus-status-desc" class="text-xs text-slate-300 mt-0.5"></p>
                         </div>
                         <button onclick="toggleSupremeBonusUnlock()" id="toggle-supreme-bonus-btn" class="px-4 py-2 rounded-xl font-black text-xs"></button>
@@ -797,13 +843,13 @@
 
                     <div id="non-supreme-bonus-locked-banner" class="rounded-2xl p-5 bg-slate-900/90 border border-slate-800 text-center space-y-2">
                         <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto text-lg"><i class="fa-solid fa-lock"></i></div>
-                        <h5 class="text-sm font-black text-white">خطوة البونص غير مفعّلة لهذا الحساب</h5>
-                        <p class="text-xs text-slate-400 max-w-md mx-auto">يمكنك إضافة وتعديل العروض المتنوعة بحرية.</p>
+                        <h5 class="text-sm font-black text-white">تحكم البونص متاح للسلطة العليا فقط</h5>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">يمكنك إضافة وتعديل العروض المتنوعة.</p>
                     </div>
 
                     <div class="glass-card rounded-2xl p-4 border border-yellow-500/40 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h5 id="offer-form-title" class="text-sm font-bold text-yellow-400"><i class="fa-solid fa-plus-circle"></i> إضافة / تعديل عرض جديد</h5>
+                            <h5 id="offer-form-title" class="text-sm font-bold text-yellow-400"><i class="fa-solid fa-plus-circle"></i> إضافة / تعديل عرض</h5>
                             <button type="button" id="cancel-edit-offer-btn" onclick="resetOfferForm()" class="hidden text-xs text-rose-400 hover:underline">إلغاء التعديل</button>
                         </div>
                         <input type="hidden" id="edit-offer-id" value="">
@@ -822,23 +868,19 @@
                         </div>
                         <input type="text" id="offer-desc-input" placeholder="تفاصيل العرض..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                         <button type="button" onclick="saveOfferItem()" id="save-offer-btn" class="px-6 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs">
-                            <i class="fa-solid fa-plus ml-1"></i> إضافة / حفظ العرض
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ العرض
                         </button>
                     </div>
                     <div class="space-y-2.5">
-                        <h5 class="text-sm font-bold text-white">العروض المضافة (<span id="admin-offers-count">0</span> عرض)</h5>
+                        <h5 class="text-sm font-bold text-white">العروض المضافة (<span id="admin-offers-count">0</span>)</h5>
                         <div id="admin-offers-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
 
-                <!-- 4) الأجهزة والإيرادات -->
+                <!-- 4) الأجهزة (مفصولة عن الإيرادات) -->
                 <div id="admin-sub-devices" class="hidden space-y-5">
-                    <div class="glass-card rounded-2xl p-4 border border-emerald-500/40 space-y-2.5">
-                        <h5 class="text-sm font-black text-emerald-400"><i class="fa-solid fa-stopwatch"></i> سجل مدة تشغيل وإيرادات الأجهزة</h5>
-                        <div id="devices-revenue-log-list" class="space-y-2 text-xs max-h-56 overflow-y-auto pr-1"></div>
-                    </div>
                     <div class="glass-card rounded-2xl p-4 border border-purple-500/40 space-y-3">
-                        <h5 class="text-sm font-black text-purple-300"><i class="fa-solid fa-plus-circle"></i> إضافة وتعيين جهاز جديد</h5>
+                        <h5 class="text-sm font-black text-purple-300"><i class="fa-solid fa-plus-circle"></i> إضافة وتعيين جهاز</h5>
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                             <input type="text" id="new-dev-name" placeholder="اسم الجهاز" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                             <select id="new-dev-zone" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
@@ -850,61 +892,97 @@
                             <input type="text" id="new-dev-price" placeholder="50 ج/ساعة" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                         </div>
                         <button onclick="addNewDevice()" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs">
-                            <i class="fa-solid fa-plus ml-1"></i> إضافة وتعيين الجهاز
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الجهاز
                         </button>
                     </div>
                     <div id="admin-devices-list" class="grid grid-cols-1 gap-3 max-h-80 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 5) النقاط والمستويات -->
+                <!-- 5) الإيرادات (يومي / أسبوعي / شهري + تصفير في أي وقت) -->
+                <div id="admin-sub-revenue" class="hidden space-y-5">
+                    <div class="glass-card rounded-2xl p-4 border border-amber-400/40 bg-amber-950/15 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h5 class="text-sm font-black text-amber-300"><i class="fa-solid fa-coins ml-1"></i> الإيرادات (يومي • أسبوعي • شهري)</h5>
+                                <p class="text-[11px] text-slate-400">متاح للسلطة العليا وصاحب المحل التصفير في أي وقت</p>
+                            </div>
+                            <button type="button" onclick="resetRevenuePeriod('all')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs">
+                                <i class="fa-solid fa-rotate-left ml-1"></i> تصفير الكل الآن
+                            </button>
+                        </div>
+
+                        <div id="revenue-periods-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 border border-emerald-500/40 bg-emerald-950/15 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h5 class="text-sm font-black text-emerald-300"><i class="fa-solid fa-user-clock ml-1"></i> استلام الوردية وإيرادات المستلمين</h5>
+                                <p id="shift-open-status-text" class="text-xs text-slate-300 mt-0.5"></p>
+                            </div>
+                            <button type="button" onclick="claimActiveShiftNow()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
+                                <i class="fa-solid fa-check-double ml-1"></i> أنا استلمت الوردية الآن
+                            </button>
+                        </div>
+                        <div id="shift-earnings-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 space-y-2.5">
+                        <h5 class="text-sm font-black text-emerald-400"><i class="fa-solid fa-stopwatch"></i> سجل جلسات وإيرادات الأجهزة</h5>
+                        <div id="devices-revenue-log-list" class="space-y-2 text-xs max-h-56 overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-4 border border-amber-400/40 bg-amber-950/15 space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <h5 class="text-sm font-black text-amber-300"><i class="fa-solid fa-receipt ml-1"></i> فواتير قفل الأجهزة</h5>
+                            <button type="button" onclick="clearCashierMessages()" class="text-[11px] text-rose-300 hover:underline font-bold">مسح الفواتير</button>
+                        </div>
+                        <div id="admin-cashier-messages-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- 6) النقاط والمستويات -->
                 <div id="admin-sub-loyalty" class="hidden space-y-4">
                     <div id="supreme-loyalty-control-card" class="hidden glass-card rounded-2xl p-4 border border-yellow-400/50 bg-yellow-500/10 flex flex-wrap justify-between items-center gap-3">
                         <div>
-                            <h5 class="text-sm font-black text-yellow-300"><i class="fa-solid fa-crown text-yellow-400"></i> تحكم <span class="supreme-role-label">السلطة العامة</span> في النقاط والمستويات</h5>
+                            <h5 class="text-sm font-black text-yellow-300"><i class="fa-solid fa-crown text-yellow-400"></i> تحكم <span class="supreme-role-label">السلطة العليا</span> في النقاط والمستويات</h5>
                             <p id="supreme-loyalty-status-desc" class="text-xs text-slate-300 mt-0.5"></p>
                         </div>
                         <button onclick="toggleSupremeLoyaltySystem()" id="toggle-supreme-loyalty-btn" class="px-4 py-2 rounded-xl font-black text-xs"></button>
                     </div>
                     <div id="loyalty-mgmt-panel" class="hidden space-y-4">
                         <div class="glass-card rounded-2xl p-4 border border-yellow-500/30 space-y-3">
-                            <h5 class="text-sm font-bold text-yellow-400">إضافة أو تعيين نقاط ولاء لعميل</h5>
+                            <h5 class="text-sm font-bold text-yellow-400">إضافة أو تعديل نقاط عميل</h5>
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                                 <input type="text" id="admin-cust-name" placeholder="اسم العميل" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                                 <input type="tel" id="admin-cust-phone" placeholder="رقم الموبايل" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
                                 <input type="number" id="admin-cust-pts" placeholder="عدد النقاط (+/-)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                                <button onclick="adminAdjustCustomerPoints()" class="py-2 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs">تحديث الرصيد</button>
+                                <button onclick="adminAdjustCustomerPoints()" class="py-2 px-4 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs">حفظ الرصيد</button>
                             </div>
                         </div>
                         <div id="admin-customers-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
 
-                <!-- 6) الرتب والأوردرات -->
+                <!-- 7) الحسابات (2 عاملين: كاشير وباريستا + 2 أصحاب محل) والأوردرات -->
                 <div id="admin-sub-staff" class="hidden space-y-5">
                     <div class="glass-card rounded-2xl p-4 border border-emerald-500/30 space-y-3">
                         <h5 class="text-sm font-bold text-emerald-400"><i class="fa-solid fa-inbox"></i> الأوردرات الواردة</h5>
                         <div id="admin-live-orders-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
                     </div>
 
-                    <div class="glass-card rounded-2xl p-4 border border-cyan-500/20 space-y-3">
-                        <h5 class="text-sm font-bold text-cyan-400"><i class="fa-solid fa-user-plus"></i> إضافة شخص / موظف وتعيين رتبته ومفتاح دخوله</h5>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <input type="text" id="new-staff-name" placeholder="اسم الشخص" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                            <input type="password" id="new-staff-pin" placeholder="مفتاح الدخول" autocomplete="off" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                            <select id="new-staff-rank" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                                <option value="كاشير">رتبة: كاشير</option>
-                                <option value="باريستا">رتبة: باريستا (مشروبات)</option>
-                                <option value="مشرف صالة">رتبة: مشرف صالة</option>
-                                <option value="مساعد إداري">رتبة: مساعد إداري</option>
-                            </select>
-                        </div>
-                        <button onclick="addStaffMember()" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs">
-                            <i class="fa-solid fa-plus ml-1"></i> حفظ وإعطاء الرتبة
-                        </button>
+                    <!-- أصحاب المحل (2 حساب) -->
+                    <div class="glass-card rounded-2xl p-4 border border-purple-500/40 space-y-3">
+                        <h5 class="text-sm font-bold text-purple-300"><i class="fa-solid fa-user-tie"></i> أصحاب المحل (حسابان)</h5>
+                        <div id="owners-accounts-list" class="space-y-2.5"></div>
                     </div>
 
-                    <div class="space-y-3">
-                        <h5 class="text-sm font-bold text-white">فريق العمل وإرسال الأوامر الخاصة</h5>
+                    <!-- العاملون (2 فقط: كاشير وباريستا) -->
+                    <div class="glass-card rounded-2xl p-4 border border-cyan-500/30 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h5 class="text-sm font-bold text-cyan-400"><i class="fa-solid fa-users-gear"></i> العاملون (2 فقط: كاشير وباريستا)</h5>
+                            <span id="workers-count-badge" class="text-[11px] text-slate-400">2 / 2</span>
+                        </div>
                         <div id="owner-staff-list" class="space-y-3"></div>
                     </div>
 
@@ -914,16 +992,21 @@
                     </div>
                 </div>
 
-                <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+                <div class="pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-2">
                     <span id="admin-role-badge" class="text-xs text-emerald-400 font-bold"></span>
-                    <button onclick="logoutStaff()" class="px-4 py-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold">تسجيل خروج</button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="explicitSaveAllNow()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs">
+                            <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ
+                        </button>
+                        <button onclick="logoutStaff()" class="px-4 py-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold">تسجيل خروج</button>
+                    </div>
                 </div>
             </div>
 
             <div id="worker-dashboard-view" class="hidden py-5 space-y-5">
                 <div class="glass-card rounded-2xl p-4 border border-emerald-500/40 bg-emerald-950/15 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <p class="text-xs text-emerald-400 font-bold">تسمّع عندك وعند كل العاملين وصاحب المحل والإدارة</p>
+                        <p class="text-xs text-emerald-400 font-bold">تسمّع عندك وعند العاملين وأصحاب المحل</p>
                         <h5 id="worker-profile-name" class="text-base font-bold text-white"></h5>
                     </div>
                     <div class="flex items-center gap-2">
@@ -1003,9 +1086,45 @@
             renderDerbyQrCode();
         }
 
-        let supremeRoleTitle = localStorage.getItem('derby_supreme_title') || "السلطة العامة";
+        let supremeRoleTitle = localStorage.getItem('derby_supreme_title') || "السلطة العليا";
         let supremePin = localStorage.getItem('derby_supreme_pin') || "190190";
-        let ownerPin = localStorage.getItem('derby_owner_pin') || "1234";
+
+        // 2 حساب لأصحاب المحل
+        let ownersAccounts = loadJson('derby_owners_accounts_v1', [
+            { id: 'owner_1', name: 'صاحب المحل 1', role: 'owner', pin: localStorage.getItem('derby_owner_pin') || '1234' },
+            { id: 'owner_2', name: 'صاحب المحل 2', role: 'owner', pin: '5678' }
+        ]);
+
+        // 2 عاملين فقط: كاشير وباريستا
+        let staffMembers = loadJson('derby_fixed_workers_v2', [
+            { id: 101, name: "كريم محمود", pin: "1111", rank: "كاشير" },
+            { id: 102, name: "مصطفى علي", pin: "2222", rank: "باريستا" }
+        ]);
+
+        // تحكم السلطة العليا في ظهور العناصر للعميل
+        let customerVisibility = loadJson('derby_customer_visibility_v1', {
+            showOffersTab: true,
+            showSahraTab: true,
+            showDevicesTab: true,
+            showLoyaltyBar: true,
+            showTiersList: true,
+            showQrButton: true
+        });
+
+        // قواعد البونص التي تحددها السلطة العليا
+        let bonusRules = loadJson('derby_bonus_rules_v1', {
+            spendStep: 10,
+            ptsPerStep: 1,
+            rangeMin: 0,
+            rangeMax: 1000
+        });
+
+        // نقاط تصفير الإيرادات (يومي / أسبوعي / شهري)
+        let revenueResets = loadJson('derby_revenue_resets_v1', {
+            daily: 0,
+            weekly: 0,
+            monthly: 0
+        });
 
         const defaultCategories = [
             { id: "hot", label: "Hot Drinks / ساخن", shortLabel: "ساخن", icon: "fa-mug-hot" },
@@ -1014,7 +1133,7 @@
         ];
 
         const LOYALTY_TIERS = [
-            { level: 1, name: "لاعب مبتدئ (Rookie)", min: 0, icon: "fa-medal", perk: "تجميع 1 نقطة مقابل كل 10 ج.م طلبات" },
+            { level: 1, name: "لاعب مبتدئ (Rookie)", min: 0, icon: "fa-medal", perk: "تجميع نقاط حسب قواعد البونص" },
             { level: 2, name: "لاعب محترف (Pro Gamer)", min: 100, icon: "fa-gamepad", perk: "مشروب ساخن مجاني عند كل 3 ساعات لعب" },
             { level: 3, name: "نجم ديربي (All-Star)", min: 250, icon: "fa-star", perk: "خصم 10% على جميع المشروبات والسناكس" },
             { level: 4, name: "بطل الصالة (Champion)", min: 500, icon: "fa-crown", perk: "نصف ساعة لعب مجانية + أولوية حجز الروم" },
@@ -1073,10 +1192,6 @@
         let directDiscounts = loadJson('derby_direct_discounts_v1', []);
         let shiftSessionState = loadJson('derby_shift_session_v1', { isOpen: false, holderName: "الكاشير المناوب", holderRank: "وردية حالية", holderRole: "worker", openedAt: "" });
         let cashierMessages = loadJson('derby_cashier_messages_v1', []);
-        let staffMembers = loadJson('derby_staff', [
-            { id: 101, name: "كريم محمود", pin: "1111", rank: "كاشير" },
-            { id: 102, name: "مصطفى علي", pin: "2222", rank: "باريستا" }
-        ]);
         let staffTasks = loadJson('derby_tasks', []);
         let liveOrders = loadJson('derby_live_orders', []);
         let liveBookings = loadJson('derby_live_bookings', []);
@@ -1093,6 +1208,8 @@
         const CLOSED_VENUE_MESSAGE = "المكان مغلق حالياً، سوف يفتح قريباً";
         const isCloudConfigured = () => FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR_PROJECT_ID");
         const isSupremeRole = () => currentSession && currentSession.role === 'supreme';
+        const isOwnerOrSupreme = () => currentSession && (currentSession.role === 'supreme' || currentSession.role === 'owner');
+        const isCustomerView = () => !currentSession;
         const getZoneTitle = z => ({ room: 'قسم الروم (VIP)', hall: 'الصالة الداخلية', outdoor: 'القعدة الخارجي' }[z] || 'قسم الأجهزة');
         const isVenueEffectivelyClosed = () => !isVenueOpen;
 
@@ -1118,8 +1235,34 @@
         };
 
         function applyRoleLabels() {
-            const label = isSupremeRole() ? supremeRoleTitle : "الإدارة العليا";
+            const label = isSupremeRole() ? supremeRoleTitle : "الإدارة";
             document.querySelectorAll('.supreme-role-label').forEach(el => { el.textContent = label; });
+        }
+
+        function applyCustomerVisibility() {
+            const custMode = isCustomerView();
+            const showOffers = !custMode || customerVisibility.showOffersTab !== false;
+            const showSahra = !custMode || customerVisibility.showSahraTab !== false;
+            const showDevices = !custMode || customerVisibility.showDevicesTab !== false;
+            const showLoyalty = !custMode || customerVisibility.showLoyaltyBar !== false;
+            const showTiers = !custMode || customerVisibility.showTiersList !== false;
+            const showQr = !custMode || customerVisibility.showQrButton !== false;
+
+            document.getElementById('tab-offers')?.classList.toggle('hidden', !showOffers);
+            document.getElementById('tab-sahra')?.classList.toggle('hidden', !showSahra);
+            document.getElementById('tab-booking')?.classList.toggle('hidden', !showDevices);
+            document.querySelector('button[onclick="openQrModal()"]')?.classList.toggle('hidden', !showQr);
+
+            document.getElementById('loyalty-tiers-section')?.classList.toggle('hidden', !showTiers);
+
+            const activeSection = ['menu', 'offers', 'sahra', 'booking'].find(t => !document.getElementById(`section-${t}`)?.classList.contains('hidden'));
+            if (custMode && ((activeSection === 'offers' && !showOffers) || (activeSection === 'sahra' && !showSahra) || (activeSection === 'booking' && !showDevices))) {
+                switchTab('menu');
+            }
+
+            if (custMode && !showLoyalty) {
+                ['nav-loyalty-btn', 'hero-loyalty-banner', 'cart-loyalty-box', 'booking-pts-hint'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+            }
         }
 
         function updateVenuePowerDotUI() {
@@ -1212,19 +1355,19 @@
                 return {
                     id: shiftSessionState.holderId || shiftSessionState.holderRole || "shift_open",
                     name: shiftSessionState.holderName,
-                    rank: shiftSessionState.holderRank || "مستلم الوردية",
+                    rank: shiftSessionState.holderRank || "وردية حالية",
                     role: shiftSessionState.holderRole || "worker"
                 };
             }
             return currentSession
-                ? { id: currentSession.id || currentSession.role, name: currentSession.name, rank: currentSession.rank || "إدارة", role: currentSession.role }
+                ? { id: currentSession.id || currentSession.role, name: currentSession.name, rank: currentSession.rank || "صاحب محل", role: currentSession.role }
                 : (staffMembers[0] ? { id: staffMembers[0].id, name: staffMembers[0].name, rank: staffMembers[0].rank, role: "worker" } : { id: "shift_default", name: "الكاشير المناوب", rank: "وردية حالية", role: "worker" });
         };
 
         function claimActiveShiftNow() {
             runOnceSafely(() => {
                 const actor = currentSession
-                    ? { id: currentSession.id || currentSession.role, name: currentSession.name, rank: currentSession.rank || "إدارة", role: currentSession.role }
+                    ? { id: currentSession.id || currentSession.role, name: currentSession.name, rank: currentSession.rank || "صاحب محل", role: currentSession.role }
                     : (staffMembers[0] ? { id: staffMembers[0].id, name: staffMembers[0].name, rank: staffMembers[0].rank, role: "worker" } : { id: "shift_default", name: "الكاشير المناوب", rank: "وردية حالية", role: "worker" });
                 shiftSessionState = {
                     isOpen: true,
@@ -1238,6 +1381,77 @@
                 renderShiftEarningsSummary();
                 showToast(`تم تسجيل: ${actor.name} استلم الوردية الآن`);
             });
+        }
+
+        // حساب الإيرادات (يومي / أسبوعي / شهري)
+        function getPeriodStartMs(period) {
+            const now = new Date();
+            if (period === 'daily') {
+                const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+                return Math.max(startOfDay, Number(revenueResets.daily) || 0);
+            }
+            if (period === 'weekly') {
+                const sevenDaysAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+                return Math.max(sevenDaysAgo, Number(revenueResets.weekly) || 0);
+            }
+            if (period === 'monthly') {
+                const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+                return Math.max(startOfMonth, Number(revenueResets.monthly) || 0);
+            }
+            return 0;
+        }
+
+        function calcPeriodRevenue(period) {
+            const since = getPeriodStartMs(period);
+            const ordersSum = liveOrders
+                .filter(o => (Number(o.createdAtMs) || Number(o.id) || 0) >= since)
+                .reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+            const devicesSum = deviceSessionsLog
+                .filter(d => (Number(d.endedAtMs) || Number(d.id) || 0) >= since)
+                .reduce((s, d) => s + (Number(d.revenue) || 0), 0);
+
+            return { ordersSum, devicesSum, total: ordersSum + devicesSum };
+        }
+
+        function resetRevenuePeriod(period) {
+            if (!isOwnerOrSupreme()) return showToast('غير مسموح بالتصفير لهذا الحساب');
+            const nowMs = Date.now();
+            if (period === 'all') {
+                revenueResets = { daily: nowMs, weekly: nowMs, monthly: nowMs };
+            } else if (revenueResets[period] !== undefined) {
+                revenueResets[period] = nowMs;
+            }
+            saveAllState();
+            renderRevenueDashboard();
+            showToast('تم تصفير الإيرادات بنجاح');
+        }
+
+        function renderRevenueDashboard() {
+            const grid = document.getElementById('revenue-periods-grid');
+            if (!grid) return;
+            const periods = [
+                { key: 'daily', title: 'الإيراد اليومي', badge: 'اليوم' },
+                { key: 'weekly', title: 'الإيراد الأسبوعي', badge: '7 أيام' },
+                { key: 'monthly', title: 'الإيراد الشهري', badge: 'الشهر الحالي' }
+            ];
+            grid.innerHTML = periods.map(p => {
+                const r = calcPeriodRevenue(p.key);
+                return `<div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <strong class="text-white">${p.title}</strong>
+                        <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold">${p.badge}</span>
+                    </div>
+                    <div class="text-xl font-black text-amber-300">${r.total} ج.م</div>
+                    <div class="text-[11px] text-slate-400 space-y-0.5">
+                        <div>أوردرات ومشروبات: <strong class="text-cyan-300">${r.ordersSum} ج.م</strong></div>
+                        <div>إيراد الأجهزة: <strong class="text-emerald-300">${r.devicesSum} ج.م</strong></div>
+                    </div>
+                    <button type="button" onclick="resetRevenuePeriod('${p.key}')" class="w-full py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 hover:text-white text-rose-300 font-black text-[11px] border border-rose-500/30">
+                        تصفير ${p.badge}
+                    </button>
+                </div>`;
+            }).join('');
         }
 
         function renderShiftEarningsSummary() {
@@ -1269,6 +1483,7 @@
             });
 
             staffMembers.forEach(m => ensurePerson(m.name));
+            ownersAccounts.forEach(o => ensurePerson(o.name));
 
             grid.innerHTML = Object.values(totalsByPerson).map(item => {
                 const grand = item.drinksTotal + item.devicesTotal;
@@ -1285,12 +1500,14 @@
 
         function buildSharedSnapshot() {
             return {
-                supremeRoleTitle, supremePin, ownerPin,
+                supremeRoleTitle, supremePin,
+                ownersAccounts, staffMembers,
+                customerVisibility, bonusRules, revenueResets,
                 menuCategories, menuData, sahraPacks, offersData, devicesData,
                 isVenueOpen, isBonusUnlocked, isLoyaltyEnabled,
                 deviceTimersStore, deviceSessionsLog, directDiscounts,
                 shiftSessionState, cashierMessages,
-                staffMembers, staffTasks, liveOrders, liveBookings,
+                staffTasks, liveOrders, liveBookings,
                 updatedAt: Date.now()
             };
         }
@@ -1301,7 +1518,11 @@
             try {
                 if (typeof data.supremeRoleTitle === 'string' && data.supremeRoleTitle.trim()) supremeRoleTitle = data.supremeRoleTitle.trim();
                 if (typeof data.supremePin === 'string' && data.supremePin.trim()) supremePin = data.supremePin.trim();
-                if (typeof data.ownerPin === 'string' && data.ownerPin.trim()) ownerPin = data.ownerPin.trim();
+                if (Array.isArray(data.ownersAccounts) && data.ownersAccounts.length) ownersAccounts = data.ownersAccounts;
+                if (Array.isArray(data.staffMembers)) staffMembers = data.staffMembers.slice(0, 2);
+                if (data.customerVisibility && typeof data.customerVisibility === 'object') customerVisibility = { ...customerVisibility, ...data.customerVisibility };
+                if (data.bonusRules && typeof data.bonusRules === 'object') bonusRules = { ...bonusRules, ...data.bonusRules };
+                if (data.revenueResets && typeof data.revenueResets === 'object') revenueResets = { ...revenueResets, ...data.revenueResets };
                 if (Array.isArray(data.menuCategories) && data.menuCategories.length) menuCategories = data.menuCategories;
                 if (Array.isArray(data.menuData)) menuData = data.menuData;
                 if (Array.isArray(data.sahraPacks)) sahraPacks = data.sahraPacks;
@@ -1315,7 +1536,6 @@
                 if (Array.isArray(data.directDiscounts)) directDiscounts = data.directDiscounts;
                 if (data.shiftSessionState && typeof data.shiftSessionState === 'object') shiftSessionState = data.shiftSessionState;
                 if (Array.isArray(data.cashierMessages)) cashierMessages = data.cashierMessages;
-                if (Array.isArray(data.staffMembers)) staffMembers = data.staffMembers;
                 if (Array.isArray(data.staffTasks)) staffTasks = data.staffTasks;
                 if (Array.isArray(data.liveOrders)) liveOrders = data.liveOrders;
                 if (Array.isArray(data.liveBookings)) liveBookings = data.liveBookings;
@@ -1341,7 +1561,11 @@
         function persistLocalOnly() {
             localStorage.setItem('derby_supreme_title', supremeRoleTitle);
             localStorage.setItem('derby_supreme_pin', supremePin);
-            localStorage.setItem('derby_owner_pin', ownerPin);
+            localStorage.setItem('derby_owners_accounts_v1', JSON.stringify(ownersAccounts));
+            localStorage.setItem('derby_fixed_workers_v2', JSON.stringify(staffMembers.slice(0, 2)));
+            localStorage.setItem('derby_customer_visibility_v1', JSON.stringify(customerVisibility));
+            localStorage.setItem('derby_bonus_rules_v1', JSON.stringify(bonusRules));
+            localStorage.setItem('derby_revenue_resets_v1', JSON.stringify(revenueResets));
             localStorage.setItem('derby_categories_data', JSON.stringify(menuCategories));
             localStorage.setItem('derby_menu_data', JSON.stringify(menuData));
             localStorage.setItem('derby_sahra_packs', JSON.stringify(sahraPacks));
@@ -1355,7 +1579,6 @@
             localStorage.setItem('derby_direct_discounts_v1', JSON.stringify(directDiscounts));
             localStorage.setItem('derby_shift_session_v1', JSON.stringify(shiftSessionState));
             localStorage.setItem('derby_cashier_messages_v1', JSON.stringify(cashierMessages));
-            localStorage.setItem('derby_staff', JSON.stringify(staffMembers));
             localStorage.setItem('derby_tasks', JSON.stringify(staffTasks));
             localStorage.setItem('derby_live_orders', JSON.stringify(liveOrders));
             localStorage.setItem('derby_live_bookings', JSON.stringify(liveBookings));
@@ -1365,18 +1588,41 @@
             localStorage.setItem('derby_guest_points', String(guestPoints));
         }
 
+        async function pushCloudImmediate() {
+            if (isSyncingFromCloud || !isCloudConfigured()) return false;
+            try {
+                const res = await fetch(SHARED_ENDPOINT, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(buildSharedSnapshot())
+                });
+                return res.ok;
+            } catch {
+                return false;
+            }
+        }
+
         function scheduleCloudPush() {
             if (isSyncingFromCloud || !isCloudConfigured()) return;
             clearTimeout(pushDebounceTimer);
-            pushDebounceTimer = setTimeout(async () => {
-                try {
-                    await fetch(SHARED_ENDPOINT, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(buildSharedSnapshot())
-                    });
-                } catch {}
-            }, 220);
+            pushDebounceTimer = setTimeout(() => { pushCloudImmediate(); }, 220);
+        }
+
+        // زرار حفظ صريح يعمل في الوضع المحلي والوضع السحابي
+        async function explicitSaveAllNow() {
+            persistLocalOnly();
+            applyRoleLabels();
+            applyCustomerVisibility();
+            updateVenuePowerDotUI();
+            updateStaffUIState();
+            updateLoyaltyUI();
+            updateCustomerAccountUI();
+            const cloudOk = await pushCloudImmediate();
+            if (cloudOk) {
+                showToast('تم الحفظ في الوضع المحلي والسحابي');
+            } else {
+                showToast('تم الحفظ في الوضع المحلي');
+            }
         }
 
         async function pullSharedStateOnce() {
@@ -1415,6 +1661,7 @@
         function saveAllState() {
             persistLocalOnly();
             applyRoleLabels();
+            applyCustomerVisibility();
             updateVenuePowerDotUI();
             updateStaffUIState();
             updateLoyaltyUI();
@@ -1424,6 +1671,7 @@
 
         function refreshAllViews() {
             applyRoleLabels();
+            applyCustomerVisibility();
             updateVenuePowerDotUI();
             renderCategoryFilterButtons();
             populateMenuCategorySelect();
@@ -1432,6 +1680,7 @@
             renderSahraSection();
             renderRooms();
             renderCashierTopBar();
+            renderRevenueDashboard();
             renderDeviceRevenueLog();
             renderCashierMessages();
             renderShiftEarningsSummary();
@@ -1564,12 +1813,12 @@
         function saveSupremeRoleTitle() {
             if (!isSupremeRole()) return;
             const val = document.getElementById('supreme-title-input').value.trim();
-            if (!val) return showToast('اكتب الاسم الجديد أولاً');
+            if (!val) return showToast('اكتب الاسم أولاً');
             supremeRoleTitle = val;
             currentSession.name = val;
             saveAllState();
             renderStaffModalViews();
-            showToast(`تم تحديث اسم الرتبة إلى "${supremeRoleTitle}"`);
+            showToast(`تم حفظ اسم الرتبة: ${supremeRoleTitle}`);
         }
 
         function changeSupremePassword() {
@@ -1579,23 +1828,32 @@
             supremePin = p;
             document.getElementById('new-supreme-pin-input').value = '';
             saveAllState();
-            showToast(`تم تغيير كلمة مرور ${supremeRoleTitle}`);
+            showToast('تم حفظ كلمة مرور السلطة العليا');
+        }
+
+        function populateOwnerPassSelect() {
+            const sel = document.getElementById('owner-pass-target-select');
+            if (!sel) return;
+            sel.innerHTML = ownersAccounts.map(o => `<option value="${o.id}">${o.name}</option>`).join('');
         }
 
         function changeOwnerPassword() {
             if (!isSupremeRole()) return;
+            const id = document.getElementById('owner-pass-target-select').value;
             const p = document.getElementById('new-owner-pin-input').value.trim();
-            if (!p) return showToast('أدخل كلمة المرور الجديدة للإدارة');
-            ownerPin = p;
+            const ow = ownersAccounts.find(o => o.id === id);
+            if (!ow || !p) return showToast('اختر صاحب المحل وأدخل كلمة المرور الجديدة');
+            ow.pin = p;
             document.getElementById('new-owner-pin-input').value = '';
             saveAllState();
-            showToast('تم تغيير كلمة مرور الإدارة / صاحب المحل');
+            renderOwnersAccountsList();
+            showToast(`تم حفظ كلمة مرور ${ow.name}`);
         }
 
         function populateWorkerPassSelect() {
             const sel = document.getElementById('pass-target-worker-select');
             if (!sel) return;
-            sel.innerHTML = staffMembers.map(m => `<option value="${m.id}">${m.name} (${m.rank})</option>`).join('');
+            sel.innerHTML = staffMembers.slice(0, 2).map(m => `<option value="${m.id}">${m.name} (${m.rank})</option>`).join('');
         }
 
         function changeWorkerPassword() {
@@ -1603,11 +1861,62 @@
             const id = Number(document.getElementById('pass-target-worker-select').value);
             const p = document.getElementById('new-worker-pin-input').value.trim();
             const w = staffMembers.find(m => m.id === id);
-            if (!w || !p) return showToast('اختر الموظف وأدخل كلمة المرور الجديدة');
+            if (!w || !p) return showToast('اختر العامل وأدخل كلمة المرور الجديدة');
             w.pin = p;
             document.getElementById('new-worker-pin-input').value = '';
             saveAllState();
-            showToast(`تم تحديث كلمة مرور ${w.name}`);
+            renderOwnerDashboard();
+            showToast(`تم حفظ كلمة مرور ${w.name}`);
+        }
+
+        function populateCustomerVisibilityInputs() {
+            document.getElementById('cust-vis-offers').checked = customerVisibility.showOffersTab !== false;
+            document.getElementById('cust-vis-sahra').checked = customerVisibility.showSahraTab !== false;
+            document.getElementById('cust-vis-devices').checked = customerVisibility.showDevicesTab !== false;
+            document.getElementById('cust-vis-loyalty-bar').checked = customerVisibility.showLoyaltyBar !== false;
+            document.getElementById('cust-vis-tiers-list').checked = customerVisibility.showTiersList !== false;
+            document.getElementById('cust-vis-qr').checked = customerVisibility.showQrButton !== false;
+        }
+
+        function saveCustomerVisibilitySettings() {
+            if (!isSupremeRole()) return;
+            customerVisibility = {
+                showOffersTab: document.getElementById('cust-vis-offers').checked,
+                showSahraTab: document.getElementById('cust-vis-sahra').checked,
+                showDevicesTab: document.getElementById('cust-vis-devices').checked,
+                showLoyaltyBar: document.getElementById('cust-vis-loyalty-bar').checked,
+                showTiersList: document.getElementById('cust-vis-tiers-list').checked,
+                showQrButton: document.getElementById('cust-vis-qr').checked
+            };
+            saveAllState();
+            showToast('تم حفظ إعدادات ظهور العميل');
+        }
+
+        function populateBonusRulesInputs() {
+            document.getElementById('bonus-spend-step').value = bonusRules.spendStep ?? 10;
+            document.getElementById('bonus-pts-per-step').value = bonusRules.ptsPerStep ?? 1;
+            document.getElementById('bonus-range-min').value = bonusRules.rangeMin ?? 0;
+            document.getElementById('bonus-range-max').value = bonusRules.rangeMax ?? 1000;
+        }
+
+        function saveBonusRulesSettings() {
+            if (!isSupremeRole()) return;
+            const spendStep = Math.max(1, parseFloat(document.getElementById('bonus-spend-step').value) || 10);
+            const ptsPerStep = Math.max(1, parseInt(document.getElementById('bonus-pts-per-step').value, 10) || 1);
+            const rangeMin = Math.max(0, parseInt(document.getElementById('bonus-range-min').value, 10) || 0);
+            const rangeMax = Math.max(rangeMin + 1, parseInt(document.getElementById('bonus-range-max').value, 10) || 1000);
+            bonusRules = { spendStep, ptsPerStep, rangeMin, rangeMax };
+            saveAllState();
+            renderMenu(currentCategoryFilter);
+            updateCartUI();
+            showToast('تم حفظ قواعد البونص');
+        }
+
+        function calcOrderBonusPoints(amount) {
+            if (!isLoyaltyEnabled || amount <= 0) return 0;
+            const step = Math.max(1, Number(bonusRules.spendStep) || 10);
+            const pts = Math.max(1, Number(bonusRules.ptsPerStep) || 1);
+            return Math.max(1, Math.floor(amount / step) * pts);
         }
 
         function applyDirectDiscountToPrice(price, scope = 'all', customerId = '') {
@@ -1635,7 +1944,7 @@
             saveAllState();
             renderDirectDiscounts();
             updateCartUI();
-            showToast('تم تفعيل الخصم المباشر');
+            showToast('تم حفظ وتفعيل الخصم');
         }
 
         function removeDirectDiscount(id) {
@@ -1694,7 +2003,7 @@
                 deviceSessionsLog.unshift({
                     id: Date.now(), deviceId: devId, deviceName: devName,
                     startedAtTime: new Date(startedAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }),
-                    endedAtTime: closedAtTime,
+                    endedAtTime: closedAtTime, endedAtMs: endedAt,
                     duration, revenue: sessionPrice, drinksTotal, grandTotal, cashierName, breakdown
                 });
 
@@ -1717,7 +2026,7 @@
                 const dev = devicesData.find(d => d.id === devId);
                 if (dev) dev.status = 'available';
                 saveAllState();
-                renderRooms(); renderCashierTopBar(); renderAdminDevicesControl(); renderDeviceRevenueLog(); renderCashierMessages(); renderShiftEarningsSummary();
+                renderRooms(); renderCashierTopBar(); renderAdminDevicesControl(); renderRevenueDashboard(); renderDeviceRevenueLog(); renderCashierMessages(); renderShiftEarningsSummary();
                 openDetailedInvoiceModal(msg.id);
             });
         }
@@ -1851,7 +2160,8 @@
 
         function renderCustomerAuthModal() {
             const card = document.getElementById('logged-in-customer-card');
-            document.getElementById('auth-active-pts').classList.toggle('hidden', !isLoyaltyEnabled);
+            const showPts = isLoyaltyEnabled && (!isCustomerView() || customerVisibility.showLoyaltyBar !== false);
+            document.getElementById('auth-active-pts').classList.toggle('hidden', !showPts);
             if (loggedInCustomerPhone && customerAccounts[loggedInCustomerPhone]) {
                 const acc = customerAccounts[loggedInCustomerPhone];
                 card.classList.remove('hidden');
@@ -1927,9 +2237,14 @@
         }
 
         function updateLoyaltyUI() {
-            const on = isLoyaltyEnabled;
-            ['nav-loyalty-btn', 'hero-loyalty-banner', 'cart-loyalty-box', 'booking-pts-hint'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !on));
-            if (!on) return;
+            const canShowLoyalty = isLoyaltyEnabled && (!isCustomerView() || customerVisibility.showLoyaltyBar !== false);
+            ['nav-loyalty-btn', 'hero-loyalty-banner', 'cart-loyalty-box', 'booking-pts-hint'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !canShowLoyalty));
+            const ruleText = `كل ${bonusRules.spendStep} ج.م = ${bonusRules.ptsPerStep} نقطة (نطاق: ${bonusRules.rangeMin} - ${bonusRules.rangeMax} نقطة)`;
+            const hintEl = document.getElementById('hero-bonus-rule-hint');
+            if (hintEl) hintEl.textContent = ruleText;
+            const subEl = document.getElementById('loyalty-modal-rule-sub');
+            if (subEl) subEl.textContent = ruleText;
+            if (!canShowLoyalty) return;
             const cust = getCurrentCustomerData();
             const { currentTier, nextTier, progressPercent, remaining } = getTierInfo(cust.points);
             document.getElementById('nav-loyalty-pts').textContent = cust.points;
@@ -1949,6 +2264,7 @@
         }
 
         function renderLoyaltyModalContent() {
+            applyCustomerVisibility();
             const cust = getCurrentCustomerData();
             const { currentTier, nextTier, progressPercent, remaining } = getTierInfo(cust.points);
             if (cust.phone) {
@@ -1978,7 +2294,7 @@
             customerAccounts[phone].points = Math.max(0, customerAccounts[phone].points + pts);
             ['admin-cust-name', 'admin-cust-phone', 'admin-cust-pts'].forEach(id => { document.getElementById(id).value = ''; });
             saveAllState(); renderAdminLoyaltyTab();
-            showToast(`تم تحديث الرصيد إلى ${customerAccounts[phone].points} نقطة`);
+            showToast(`تم حفظ الرصيد: ${customerAccounts[phone].points} نقطة`);
         }
 
         function renderAdminLoyaltyTab() {
@@ -2017,7 +2333,8 @@
             const grid = document.getElementById('menu-grid');
             const q = (document.getElementById('menu-search-input')?.value || '').trim().toLowerCase();
             const list = menuData.filter(i => i.available !== false && (category === 'all' || i.category === category) && (!q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)));
-            grid.innerHTML = list.length ? list.map(item => `<div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"><div><div class="relative h-40 w-full overflow-hidden bg-slate-900"><img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-[#0b0f1f] via-transparent to-transparent"></div><span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-slate-950/85 text-cyan-400 font-black text-sm border border-cyan-500/30">${item.price} EGP</span>${isLoyaltyEnabled ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-yellow-400/90 text-slate-950 font-black text-[10px]">+${Math.max(1, Math.floor(item.price / 10))} pts</span>` : ''}</div><div class="p-4 pb-2"><h4 class="text-base font-bold text-white mb-1">${item.name}</h4><p class="text-xs text-slate-400 leading-relaxed mb-3">${item.desc}</p></div></div><div class="px-4 pb-4"><button onclick="addToCart('${item.id}')" class="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 font-bold text-xs border border-cyan-500/20"><i class="fa-solid fa-plus"></i> Add to Order • أضف للطلب</button></div></div>`).join('')
+            const showPtsBadge = isLoyaltyEnabled && (!isCustomerView() || customerVisibility.showLoyaltyBar !== false);
+            grid.innerHTML = list.length ? list.map(item => `<div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group"><div><div class="relative h-40 w-full overflow-hidden bg-slate-900"><img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"><div class="absolute inset-0 bg-gradient-to-t from-[#0b0f1f] via-transparent to-transparent"></div><span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-slate-950/85 text-cyan-400 font-black text-sm border border-cyan-500/30">${item.price} EGP</span>${showPtsBadge ? `<span class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-yellow-400/90 text-slate-950 font-black text-[10px]">+${calcOrderBonusPoints(item.price)} pts</span>` : ''}</div><div class="p-4 pb-2"><h4 class="text-base font-bold text-white mb-1">${item.name}</h4><p class="text-xs text-slate-400 leading-relaxed mb-3">${item.desc}</p></div></div><div class="px-4 pb-4"><button onclick="addToCart('${item.id}')" class="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-cyan-500 text-cyan-400 hover:text-slate-950 font-bold text-xs border border-cyan-500/20"><i class="fa-solid fa-plus"></i> Add to Order • أضف للطلب</button></div></div>`).join('')
                 : `<div class="col-span-full text-center py-12 text-slate-400 text-sm">لا توجد أصناف مطابقة</div>`;
         }
 
@@ -2107,7 +2424,7 @@
 
         function renderAdminSahraList() {
             document.getElementById('admin-sahra-list').innerHTML = sahraPacks.length
-                ? sahraPacks.map(p => `<div class="rounded-xl p-3 bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 text-xs"><div><span class="font-bold text-white">${p.name}</span><p class="text-[11px] text-slate-400 mt-0.5">السعر: <strong class="text-white">${p.price} ج.م</strong>${(p.bonusPrice && isSupremeRole()) ? ` | بونص: <strong class="text-yellow-400">${p.bonusPrice} ج.م</strong>` : ''}</p></div><div class="flex items-center gap-1.5 shrink-0"><button onclick="editSahraPack(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">تعديل</button><button onclick="deleteSahraPack(${p.id})" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
+                ? sahraPacks.map(p => `<div class="rounded-xl p-3 bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 text-xs"><div><span class="font-bold text-white">${p.name}</span><p class="text-[11px] text-slate-400 mt-0.5">السعر: <strong class="text-white">${p.price} ج.م</strong>${(p.bonusPrice && isSupremeRole()) ? ` | بونص: <strong class="text-yellow-400">${p.bonusPrice} ج.م</strong>` : ''}</p></div><div class="flex items-center gap-1.5 shrink-0"><button onclick="editSahraPack(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">تعديل</button><button onclick="deleteSahraPack(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
                 : `<p class="text-xs text-slate-500 text-center py-3">لا توجد باقات سهرة</p>`;
         }
 
@@ -2214,7 +2531,7 @@
             const visible = sup ? offersData : offersData.filter(o => o.type !== 'exclusive');
             document.getElementById('admin-offers-count').textContent = visible.length;
             document.getElementById('admin-offers-list').innerHTML = visible.length
-                ? visible.map(o => `<div class="rounded-xl p-3 bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 text-xs"><div><span class="font-bold text-white">${o.name}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 mr-1">${o.groupLabel || 'عرض'}</span><p class="text-[11px] text-slate-400 mt-0.5">السعر: <strong class="text-white">${o.price} ج.م</strong>${(o.bonusPrice && sup) ? ` | بونص: <strong class="text-yellow-400">${o.bonusPrice} ج.م</strong>` : ''}</p></div><div class="flex items-center gap-1.5 shrink-0"><button onclick="editOfferItem(${o.id})" class="px-2.5 py-1.5 rounded-lg bg-yellow-400/15 text-yellow-300 text-[11px] font-bold">تعديل</button><button onclick="deleteOfferItem(${o.id})" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
+                ? visible.map(o => `<div class="rounded-xl p-3 bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2 text-xs"><div><span class="font-bold text-white">${o.name}</span><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 mr-1">${o.groupLabel || 'عرض'}</span><p class="text-[11px] text-slate-400 mt-0.5">السعر: <strong class="text-white">${o.price} ج.م</strong>${(o.bonusPrice && sup) ? ` | بونص: <strong class="text-yellow-400">${o.bonusPrice} ج.م</strong>` : ''}</p></div><div class="flex items-center gap-1.5 shrink-0"><button onclick="editOfferItem(${o.id})" class="px-2.5 py-1.5 rounded-lg bg-yellow-400/15 text-yellow-300 text-[11px] font-bold">تعديل</button><button onclick="deleteOfferItem(${o.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
                 : `<p class="text-xs text-slate-500 text-center py-3">لا توجد عروض</p>`;
         }
 
@@ -2270,7 +2587,7 @@
             devicesData.push({ id: `dev_${Date.now()}`, zone, zoneTitle: getZoneTitle(zone), name, console: consoleInfo, screen: "شاشة 4K", price, status: "available" });
             ['new-dev-name', 'new-dev-console', 'new-dev-price'].forEach(id => { document.getElementById(id).value = ''; });
             saveAllState(); refreshAllViews(); renderAdminDevicesControl();
-            showToast(`تمت إضافة "${name}"`);
+            showToast(`تم حفظ "${name}"`);
         }
 
         function deleteDeviceItem(id) {
@@ -2300,10 +2617,9 @@
         }
 
         function renderAdminDevicesControl() {
-            renderDeviceRevenueLog();
             document.getElementById('admin-devices-list').innerHTML = devicesData.map(dev => {
                 const av = dev.status === 'available';
-                return `<div class="rounded-xl p-3.5 bg-slate-900/90 border border-slate-800 space-y-2.5"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-[11px] font-bold text-purple-300">${dev.zoneTitle}</span><div class="flex items-center gap-2"><button onclick="toggleDeviceStatus('${dev.id}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${av ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${av ? '● متاح' : '● مشغول'}</button>${isSupremeRole() ? `<button onclick="deleteDeviceItem('${dev.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div><div class="grid grid-cols-1 sm:grid-cols-4 gap-2"><input type="text" id="dev-name-${dev.id}" value="${dev.name}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"><select id="dev-zone-${dev.id}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-purple-200"><option value="room" ${dev.zone === 'room' ? 'selected' : ''}>قسم الروم (VIP)</option><option value="hall" ${dev.zone === 'hall' ? 'selected' : ''}>الصالة الداخلية</option><option value="outdoor" ${dev.zone === 'outdoor' ? 'selected' : ''}>القعدة الخارجي</option></select><input type="text" id="dev-console-${dev.id}" value="${dev.console}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"><input type="text" id="dev-price-${dev.id}" value="${dev.price}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"></div><button onclick="updateDeviceDetails('${dev.id}')" class="px-4 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-bold text-xs"><i class="fa-solid fa-save ml-1"></i> حفظ وتعيين الجهاز</button></div>`;
+                return `<div class="rounded-xl p-3.5 bg-slate-900/90 border border-slate-800 space-y-2.5"><div class="flex flex-wrap justify-between items-center gap-2"><span class="text-[11px] font-bold text-purple-300">${dev.zoneTitle}</span><div class="flex items-center gap-2"><button onclick="toggleDeviceStatus('${dev.id}')" class="px-3 py-1 rounded-lg text-[11px] font-bold ${av ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${av ? '● متاح' : '● مشغول'}</button>${isSupremeRole() ? `<button onclick="deleteDeviceItem('${dev.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[11px]"><i class="fa-solid fa-trash"></i></button>` : ''}</div></div><div class="grid grid-cols-1 sm:grid-cols-4 gap-2"><input type="text" id="dev-name-${dev.id}" value="${dev.name}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"><select id="dev-zone-${dev.id}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-purple-200"><option value="room" ${dev.zone === 'room' ? 'selected' : ''}>قسم الروم (VIP)</option><option value="hall" ${dev.zone === 'hall' ? 'selected' : ''}>الصالة الداخلية</option><option value="outdoor" ${dev.zone === 'outdoor' ? 'selected' : ''}>القعدة الخارجي</option></select><input type="text" id="dev-console-${dev.id}" value="${dev.console}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"><input type="text" id="dev-price-${dev.id}" value="${dev.price}" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white"></div><button onclick="updateDeviceDetails('${dev.id}')" class="px-4 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-bold text-xs"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ الجهاز</button></div>`;
             }).join('');
         }
 
@@ -2333,7 +2649,7 @@
             const badge = document.getElementById('cart-badge');
             const itemsEl = document.getElementById('cart-items');
             const receiver = getActiveShiftReceiver();
-            document.getElementById('cart-receiver-info').textContent = `يُرسل للعاملين وصاحب المحل والإدارة (المستلم: ${receiver.name})`;
+            document.getElementById('cart-receiver-info').textContent = `يُرسل للعاملين وأصحاب المحل (المستلم: ${receiver.name})`;
             const qty = cart.reduce((s, i) => s + i.qty, 0);
             const rawTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
             const custId = (document.getElementById('cart-customer-phone')?.value.trim() || document.getElementById('cart-customer-name')?.value.trim() || '');
@@ -2341,7 +2657,7 @@
             badge.textContent = qty;
             badge.classList.toggle('hidden', qty <= 0);
             document.getElementById('cart-total').innerHTML = rawTotal > total ? `<span class="line-through text-slate-500 text-xs ml-1">${rawTotal}</span> ${total} ج.م` : `${total} ج.م`;
-            if (isLoyaltyEnabled) document.getElementById('cart-earned-pts').textContent = `+${total > 0 ? Math.max(1, Math.floor(total / 10)) : 0} نقطة ولاء`;
+            if (isLoyaltyEnabled) document.getElementById('cart-earned-pts').textContent = `+${calcOrderBonusPoints(total)} نقطة بونص`;
             itemsEl.innerHTML = cart.length ? cart.map(item => `<div class="glass-card rounded-xl p-3 flex justify-between items-center gap-2"><div><h5 class="text-xs font-bold text-white leading-snug">${item.name}</h5><span class="text-[11px] text-slate-400">العدد: <strong class="text-white">${item.qty}</strong> × ${item.price} ج.م = </span><span class="text-xs text-cyan-400 font-bold">${item.price * item.qty} ج.م</span></div><div class="flex items-center gap-2 bg-slate-900 rounded-lg p-1 border border-slate-800 shrink-0"><button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-slate-800 text-slate-300 hover:text-white text-xs">-</button><span class="text-xs font-bold w-5 text-center">${item.qty}</span><button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-cyan-500 text-slate-950 font-bold text-xs">+</button></div></div>`).join('')
                 : `<div class="text-center py-10 text-slate-500"><i class="fa-solid fa-mug-hot text-4xl mb-3 opacity-30"></i><p class="text-sm">سلة الطلبات فارغة حالياً</p></div>`;
         }
@@ -2359,20 +2675,21 @@
                 const orderNote = document.getElementById('cart-order-note')?.value.trim() || "";
                 const rawTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
                 const total = applyDirectDiscountToPrice(rawTotal, 'menu', custPhone || custName);
-                const earnedPts = isLoyaltyEnabled ? Math.max(1, Math.floor(total / 10)) : 0;
+                const earnedPts = calcOrderBonusPoints(total);
                 if (isLoyaltyEnabled) addLoyaltyPoints(earnedPts, custPhone, custName);
                 const receiver = getActiveShiftReceiver();
                 const lineItems = cart.map(i => ({ name: i.name, qty: i.qty, unitPrice: Number(i.price) || 0, lineTotal: (Number(i.price) || 0) * i.qty }));
+                const nowMs = Date.now();
                 const ord = {
-                    id: Date.now(), receiverId: receiver.id, receiverName: receiver.name, receiverRank: receiver.rank,
+                    id: nowMs, createdAtMs: nowMs, receiverId: receiver.id, receiverName: receiver.name, receiverRank: receiver.rank,
                     customerName: custName, customerPhone: custPhone || "غير مسجل", device: table, note: orderNote,
                     items: lineItems.map(li => `${li.name} (×${li.qty})`), lineItems,
                     rawTotal, total, earnedPts, status: 'new',
-                    time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+                    time: new Date(nowMs).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
                 };
                 liveOrders.unshift(ord); lastKnownOrderId = ord.id; cart = [];
                 if (document.getElementById('cart-order-note')) document.getElementById('cart-order-note').value = '';
-                saveAllState(); updateCartUI(); toggleCart();
+                saveAllState(); renderRevenueDashboard(); renderShiftEarningsSummary(); updateCartUI(); toggleCart();
                 showToast(`تم إرسال الأوردر (${total} ج.م)`);
             });
         }
@@ -2401,10 +2718,11 @@
             const pin = document.getElementById('staff-pin-input').value.trim();
             if (!pin) return;
             document.getElementById('staff-pin-input').value = '';
+            const matchedOwner = ownersAccounts.find(o => o.pin === pin);
             if (pin === supremePin) currentSession = { role: 'supreme', id: 'supreme', name: supremeRoleTitle, rank: 'تحكم كامل' };
-            else if (pin === ownerPin) currentSession = { role: 'owner', id: 'owner', name: 'المدير / صاحب المحل', rank: 'إدارة' };
+            else if (matchedOwner) currentSession = { role: 'owner', id: matchedOwner.id, name: matchedOwner.name, rank: 'صاحب محل' };
             else {
-                const w = staffMembers.find(m => m.pin === pin);
+                const w = staffMembers.slice(0, 2).find(m => m.pin === pin);
                 if (!w) return showToast('مفتاح الدخول غير صحيح');
                 currentSession = { role: 'worker', id: w.id, name: w.name, rank: w.rank };
             }
@@ -2416,20 +2734,29 @@
 
         function switchAdminSubTab(tab) {
             if ((tab === 'supreme-hub' || tab === 'loyalty-mgmt') && !isSupremeRole()) tab = 'menu-mgmt';
-            ['supreme-hub', 'menu-mgmt', 'sahra-mgmt', 'offers-mgmt', 'devices-mgmt', 'loyalty-mgmt', 'staff-mgmt'].forEach(t => {
+            ['supreme-hub', 'menu-mgmt', 'sahra-mgmt', 'offers-mgmt', 'devices-mgmt', 'revenue-mgmt', 'loyalty-mgmt', 'staff-mgmt'].forEach(t => {
                 document.getElementById(`admin-sub-${t.replace('-mgmt', '').replace('-hub', '')}`)?.classList.toggle('hidden', t !== tab);
             });
-            const map = { 'supreme-hub': 'admin-tab-supreme', 'menu-mgmt': 'admin-tab-menu', 'sahra-mgmt': 'admin-tab-sahra', 'offers-mgmt': 'admin-tab-offers', 'devices-mgmt': 'admin-tab-devices', 'loyalty-mgmt': 'admin-tab-loyalty', 'staff-mgmt': 'admin-tab-staff' };
+            const map = { 'supreme-hub': 'admin-tab-supreme', 'menu-mgmt': 'admin-tab-menu', 'sahra-mgmt': 'admin-tab-sahra', 'offers-mgmt': 'admin-tab-offers', 'devices-mgmt': 'admin-tab-devices', 'revenue-mgmt': 'admin-tab-revenue', 'loyalty-mgmt': 'admin-tab-loyalty', 'staff-mgmt': 'admin-tab-staff' };
             Object.entries(map).forEach(([k, id]) => {
                 const b = document.getElementById(id);
                 if (!b || b.classList.contains('hidden')) return;
                 b.className = "flex-1 py-2 px-3 rounded-xl text-xs " + (k === tab ? "font-black bg-cyan-400 text-slate-950" : "font-bold text-slate-400 hover:text-white");
             });
-            if (tab === 'supreme-hub') { document.getElementById('supreme-title-input').value = supremeRoleTitle; populateWorkerPassSelect(); renderDirectDiscounts(); renderAdminCategoriesList(); }
+            if (tab === 'supreme-hub') {
+                document.getElementById('supreme-title-input').value = supremeRoleTitle;
+                populateOwnerPassSelect();
+                populateWorkerPassSelect();
+                populateCustomerVisibilityInputs();
+                populateBonusRulesInputs();
+                renderDirectDiscounts();
+                renderAdminCategoriesList();
+            }
             if (tab === 'menu-mgmt') { populateMenuCategorySelect(); renderAdminMenuControl(); }
             if (tab === 'sahra-mgmt') renderAdminSahraList();
             if (tab === 'offers-mgmt') renderAdminOffersList();
             if (tab === 'devices-mgmt') renderAdminDevicesControl();
+            if (tab === 'revenue-mgmt') { renderRevenueDashboard(); renderShiftEarningsSummary(); renderDeviceRevenueLog(); renderCashierMessages(); }
             if (tab === 'loyalty-mgmt') renderAdminLoyaltyTab();
             if (tab === 'staff-mgmt') renderOwnerDashboard();
         }
@@ -2498,18 +2825,47 @@
             }).join('');
         }
 
-        function addStaffMember() {
-            const name = document.getElementById('new-staff-name').value.trim(), pin = document.getElementById('new-staff-pin').value.trim(), rank = document.getElementById('new-staff-rank').value;
-            if (!name || !pin) return showToast('أدخل الاسم ومفتاح الدخول');
-            if (pin === ownerPin || pin === supremePin || staffMembers.some(m => m.pin === pin)) return showToast('هذا المفتاح مستخدم بالفعل');
-            staffMembers.push({ id: Date.now(), name, pin, rank });
-            document.getElementById('new-staff-name').value = ''; document.getElementById('new-staff-pin').value = '';
-            saveAllState(); renderOwnerDashboard(); populateWorkerPassSelect(); renderShiftEarningsSummary();
-            showToast(`تمت إضافة ${name}`);
+        function saveOwnerAccountRow(ownerId) {
+            const ow = ownersAccounts.find(o => o.id === ownerId);
+            if (!ow) return;
+            const nameVal = document.getElementById(`owner-name-${ownerId}`).value.trim();
+            const pinVal = document.getElementById(`owner-pin-${ownerId}`).value.trim();
+            if (nameVal) ow.name = nameVal;
+            if (pinVal) ow.pin = pinVal;
+            if (currentSession && currentSession.role === 'owner' && currentSession.id === ownerId) {
+                currentSession.name = ow.name;
+            }
+            saveAllState();
+            populateOwnerPassSelect();
+            renderShiftEarningsSummary();
+            showToast(`تم حفظ بيانات ${ow.name}`);
         }
 
-        function updateStaffRank(id, rank) { const m = staffMembers.find(x => x.id === id); if (m) { m.rank = rank; saveAllState(); } }
-        function deleteStaffMember(id) { staffMembers = staffMembers.filter(m => m.id !== id); saveAllState(); renderOwnerDashboard(); populateWorkerPassSelect(); }
+        function renderOwnersAccountsList() {
+            const el = document.getElementById('owners-accounts-list');
+            if (!el) return;
+            el.innerHTML = ownersAccounts.slice(0, 2).map(ow => `<div class="rounded-xl p-3 bg-slate-950/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center text-xs">
+                <input type="text" id="owner-name-${ow.id}" value="${ow.name}" placeholder="اسم صاحب المحل" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                <input type="password" id="owner-pin-${ow.id}" value="${ow.pin}" autocomplete="off" placeholder="كلمة المرور" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white">
+                <button type="button" onclick="saveOwnerAccountRow('${ow.id}')" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ</button>
+            </div>`).join('');
+        }
+
+        function saveWorkerAccountRow(workerId) {
+            const w = staffMembers.find(m => m.id === workerId);
+            if (!w) return;
+            const nameVal = document.getElementById(`worker-name-${workerId}`).value.trim();
+            const pinVal = document.getElementById(`worker-pin-${workerId}`).value.trim();
+            if (nameVal) w.name = nameVal;
+            if (pinVal) w.pin = pinVal;
+            if (currentSession && currentSession.role === 'worker' && currentSession.id === workerId) {
+                currentSession.name = w.name;
+            }
+            saveAllState();
+            populateWorkerPassSelect();
+            renderShiftEarningsSummary();
+            showToast(`تم حفظ بيانات ${w.name} (${w.rank})`);
+        }
 
         function sendPrivateCommand(workerId) {
             const inp = document.getElementById(`cmd-input-${workerId}`), text = inp.value.trim(), w = staffMembers.find(m => m.id === workerId);
@@ -2526,6 +2882,7 @@
 
         function renderStaffModalViews() {
             applyRoleLabels();
+            renderRevenueDashboard();
             renderShiftEarningsSummary();
             renderCashierMessages();
             const logged = Boolean(currentSession), isAdmin = currentSession && (currentSession.role === 'supreme' || currentSession.role === 'owner');
@@ -2539,11 +2896,11 @@
                 const sup = isSupremeRole();
                 document.getElementById('admin-tab-supreme').classList.toggle('hidden', !sup);
                 document.getElementById('admin-tab-loyalty').classList.toggle('hidden', !sup);
-                document.getElementById('staff-modal-title').textContent = sup ? `لوحة ${supremeRoleTitle}` : "لوحة تحكم صاحب المحل / المدير";
-                document.getElementById('admin-role-badge').textContent = sup ? `${supremeRoleTitle} — صلاحيات كاملة` : "صاحب المحل / المدير";
+                document.getElementById('staff-modal-title').textContent = sup ? `لوحة ${supremeRoleTitle}` : `لوحة ${currentSession.name}`;
+                document.getElementById('admin-role-badge').textContent = sup ? `${supremeRoleTitle} — صلاحيات كاملة` : `${currentSession.name} — صاحب محل`;
                 switchAdminSubTab(sup ? 'supreme-hub' : 'menu-mgmt');
             } else {
-                document.getElementById('staff-modal-title').textContent = `حساب الموظف: ${currentSession.name}`;
+                document.getElementById('staff-modal-title').textContent = `حساب العامل: ${currentSession.name}`;
                 renderWorkerDashboard();
             }
         }
@@ -2562,46 +2919,66 @@
         function renderOwnerDashboard() {
             renderShiftEarningsSummary();
             renderCashierMessages();
+            renderOwnersAccountsList();
+            const twoWorkers = staffMembers.slice(0, 2);
+            const cntBadge = document.getElementById('workers-count-badge');
+            if (cntBadge) cntBadge.textContent = `${twoWorkers.length} عاملين (كاشير وباريستا)`;
+
             document.getElementById('admin-live-orders-list').innerHTML = renderLiveOrdersHtml(currentSession ? liveOrders : []);
-            document.getElementById('owner-staff-list').innerHTML = staffMembers.length ? staffMembers.map(m => `<div class="glass-card rounded-2xl p-4 border border-slate-700/80 space-y-3"><div class="flex flex-wrap justify-between items-center gap-2"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-full bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300 font-bold text-sm">${m.name.charAt(0)}</div><div><h6 class="text-sm font-bold text-white">${m.name}</h6><span class="text-[11px] text-slate-400">${m.rank}</span></div></div><div class="flex items-center gap-2"><select onchange="updateStaffRank(${m.id}, this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-purple-300 font-bold">${['كاشير', 'باريستا', 'مشرف صالة', 'مساعد إداري'].map(r => `<option value="${r}" ${m.rank === r ? 'selected' : ''}>${r}</option>`).join('')}</select><button onclick="deleteStaffMember(${m.id})" class="p-1.5 text-slate-500 hover:text-rose-400"><i class="fa-solid fa-trash-can text-xs"></i></button></div></div><div class="flex gap-2"><input type="text" id="cmd-input-${m.id}" placeholder="اكتب أمر خاص لـ ${m.name}..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter') sendPrivateCommand(${m.id})"><button onclick="sendPrivateCommand(${m.id})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-paper-plane ml-1"></i> إرسال أمر</button></div></div>`).join('') : `<p class="text-xs text-slate-500 text-center py-4">لا يوجد عاملين</p>`;
+            document.getElementById('owner-staff-list').innerHTML = twoWorkers.map(m => `<div class="glass-card rounded-2xl p-4 border border-slate-700/80 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center text-xs">
+                    <span class="px-3 py-2 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 font-black text-center">${m.rank}</span>
+                    <input type="text" id="worker-name-${m.id}" value="${m.name}" placeholder="اسم ${m.rank}" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    <input type="password" id="worker-pin-${m.id}" value="${m.pin}" autocomplete="off" placeholder="كلمة المرور" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                    <button type="button" onclick="saveWorkerAccountRow(${m.id})" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black"><i class="fa-solid fa-floppy-disk ml-1"></i> حفظ</button>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="cmd-input-${m.id}" placeholder="اكتب أمر خاص لـ ${m.name} (${m.rank})..." class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" onkeydown="if(event.key==='Enter') sendPrivateCommand(${m.id})">
+                    <button onclick="sendPrivateCommand(${m.id})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs whitespace-nowrap"><i class="fa-solid fa-paper-plane ml-1"></i> إرسال أمر</button>
+                </div>
+            </div>`).join('');
+
             document.getElementById('owner-tasks-log').innerHTML = staffTasks.length ? staffTasks.map(t => {
-                const senderLabel = t.sentByRole === 'supreme' ? displaySenderNameForViewer('supreme') : (t.sentByDisplay || 'الإدارة');
+                const senderLabel = t.sentByRole === 'supreme' ? displaySenderNameForViewer('supreme') : (t.sentByDisplay || 'صاحب محل');
                 return `<div class="rounded-xl p-3 bg-slate-900/80 border ${t.status === 'completed' ? 'border-emerald-500/40' : 'border-amber-500/30'} flex justify-between items-center gap-2 text-xs"><div><span class="font-bold text-white">${t.workerName}</span> <span class="text-[10px] text-cyan-300">• المرسل: ${senderLabel}</span> <span class="text-[10px] text-slate-500">${t.createdAt}</span><p class="text-slate-300 mt-0.5">${t.command}</p></div>${t.status === 'completed' ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-[11px]">✓ تم (${t.completedAt})</span>` : `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 font-bold text-[11px]">قيد التنفيذ</span>`}</div>`;
-            }).join('') : `<p class="text-xs text-slate-500 text-center py-3">لا توجد أوامر</p>`;
+            }).join('') : `<p class="text-xs text-slate-500 text-center py-4">لم يتم إرسال أوامر بعد</p>`;
         }
 
         function renderWorkerDashboard() {
             if (!currentSession || currentSession.role !== 'worker') return;
-            document.getElementById('worker-profile-name').textContent = currentSession.name;
-            document.getElementById('worker-profile-rank').textContent = `الرتبة: ${currentSession.rank}`;
             renderCashierMessages();
             renderDeviceRevenueLog();
+            document.getElementById('worker-profile-name').textContent = currentSession.name;
+            document.getElementById('worker-profile-rank').textContent = currentSession.rank;
             document.getElementById('worker-orders-list').innerHTML = renderLiveOrdersHtml(liveOrders);
-            const mine = staffTasks.filter(t => t.workerId === currentSession.id);
-            document.getElementById('worker-tasks-list').innerHTML = mine.length ? mine.map(t => {
-                const senderLabel = t.sentByRole === 'supreme' ? "مجهول" : (t.sentByDisplay || "الإدارة");
-                return `<div class="glass-card rounded-2xl p-4 border ${t.status === 'completed' ? 'border-emerald-500/30 opacity-75' : 'border-cyan-500/40'} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"><div><span class="text-[11px] text-cyan-300 font-bold">رسالة من: ${senderLabel}</span> <span class="text-[11px] text-slate-500">• ${t.createdAt}</span><p class="text-sm font-bold text-white mt-0.5">${t.command}</p></div>${t.status === 'completed' ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-bold">✓ تم التنفيذ</span>` : `<button onclick="completeWorkerTask(${t.id})" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">تم التنفيذ</button>`}</div>`;
-            }).join('') : `<div class="text-center py-6 glass-card rounded-2xl text-slate-400 text-xs">لا توجد أوامر موجهة إليك حالياً</div>`;
+            const myTasks = staffTasks.filter(t => t.workerId === currentSession.id);
+            document.getElementById('worker-tasks-list').innerHTML = myTasks.length ? myTasks.map(t => {
+                const senderLabel = t.sentByRole === 'supreme' ? displaySenderNameForViewer('supreme') : (t.sentByDisplay || 'صاحب محل');
+                return `<div class="rounded-2xl p-4 bg-slate-900/90 border ${t.status === 'completed' ? 'border-emerald-500/40 opacity-80' : 'border-cyan-500/40'} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"><div class="space-y-1"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[10px] font-bold">المرسل: ${senderLabel}</span><span class="text-[11px] text-slate-400">${t.createdAt}</span></div><p class="text-sm font-bold text-white">${t.command}</p></div>${t.status === 'completed' ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-bold"><i class="fa-solid fa-check-double ml-1"></i> تم التنفيذ</span>` : `<button onclick="completeWorkerTask(${t.id})" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs"><i class="fa-solid fa-check ml-1"></i> تم التنفيذ</button>`}</div>`;
+            }).join('') : `<div class="rounded-2xl p-6 bg-slate-900/60 border border-slate-800 text-center text-xs text-slate-400">لا توجد أوامر أو طلبات موجهة إليك حالياً</div>`;
         }
 
         function updateStaffUIState() {
-            const newOrders = liveOrders.filter(o => o.status === 'new').length;
-            const rec = getActiveShiftReceiver();
-            const shownReceiver = displaySenderNameForViewer(rec.role === 'supreme' ? 'supreme' : rec.name);
-            document.getElementById('active-shift-badge').textContent = `${shiftSessionState.isOpen ? 'المستلم' : 'وردية'}: ${shownReceiver} (${rec.rank}) • أوردرات جديدة: ${newOrders}`;
-            const dot = document.getElementById('staff-notif-dot'), banner = document.getElementById('worker-live-banner'), bText = document.getElementById('worker-banner-text');
+            const icon = document.getElementById('top-account-icon'), bot = document.getElementById('bottom-account-label'), dot = document.getElementById('staff-notif-dot'), banner = document.getElementById('worker-live-banner');
+            const shiftBadge = document.getElementById('active-shift-badge');
+            const activeRec = getActiveShiftReceiver();
+            if (shiftBadge) shiftBadge.textContent = `المستلم حالياً: ${activeRec.name}`;
+
             if (!currentSession) {
-                document.getElementById('top-account-icon').className = "fa-solid fa-lock text-cyan-400 text-sm";
-                document.getElementById('bottom-account-label').textContent = "دخول الحساب / الإدارة";
-                dot.classList.add('hidden'); banner.classList.add('hidden'); return;
+                icon.className = "fa-solid fa-lock text-cyan-400 text-sm";
+                bot.textContent = "دخول الحساب / الإدارة";
+                dot.classList.add('hidden');
+                banner.classList.add('hidden');
+                return;
             }
-            document.getElementById('top-account-icon').className = "fa-solid fa-user-check text-emerald-400 text-sm";
-            document.getElementById('bottom-account-label').textContent = `مفتوح: ${currentSession.name} (${currentSession.rank})`;
-            const isAdm = currentSession.role === 'supreme' || currentSession.role === 'owner';
-            const pending = isAdm ? staffTasks.filter(t => t.status === 'pending').length + newOrders : staffTasks.filter(t => t.workerId === currentSession.id && t.status === 'pending').length + newOrders;
-            dot.classList.toggle('hidden', pending <= 0);
-            banner.classList.toggle('hidden', pending <= 0);
-            if (pending > 0) bText.textContent = isAdm ? `لديك ${newOrders} أوردر جديد و ${staffTasks.filter(t => t.status === 'pending').length} أمر قيد التنفيذ` : `أوردرات جديدة: ${newOrders}`;
+            icon.className = "fa-solid fa-lock-open text-emerald-400 text-sm";
+            bot.textContent = `الحساب: ${currentSession.name}`;
+            const pendingCount = currentSession.role === 'worker' ? staffTasks.filter(t => t.workerId === currentSession.id && t.status === 'pending').length : liveOrders.filter(o => o.status === 'new').length;
+            dot.classList.toggle('hidden', pendingCount === 0);
+            if (pendingCount > 0) {
+                banner.classList.remove('hidden');
+                document.getElementById('worker-banner-text').textContent = currentSession.role === 'worker' ? `لديك (${pendingCount}) أمر/طلب جديد بانتظار التنفيذ` : `يوجد (${pendingCount}) أوردر جديد وارد للنظام`;
+            } else banner.classList.add('hidden');
         }
 
         function showToast(msg) {
@@ -2609,7 +2986,7 @@
             document.getElementById('toast-msg').textContent = msg;
             t.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 2500);
+            toastTimer = setTimeout(() => { t.classList.add('translate-y-24', 'opacity-0'); }, 2200);
         }
     </script>
 </body>
